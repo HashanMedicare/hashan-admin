@@ -564,15 +564,15 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'overview', label: 'Overview', icon: BarChart3, roles: ['Super Admin', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
-                  { id: 'components', label: 'Components', icon: Cpu, roles: ['Super Admin', 'Inventory Manager', 'Content Manager'] },
-                  { id: 'shop-by-project', label: 'Shop by Project', icon: FolderKanban, roles: ['Super Admin', 'Content Manager'] },
-                  { id: 'second-hand-sale', label: 'Second-Hand & Sale', icon: Layers, roles: ['Super Admin', 'Inventory Manager', 'Content Manager'] },
-                  { id: 'requests', label: 'Component Requests', icon: AlertCircle, roles: ['Super Admin', 'Order Manager', 'Enquiry Manager'] },
-                  { id: 'inventory', label: 'Inventory Sync', icon: RefreshCw, roles: ['Super Admin', 'Inventory Manager'] },
-                  { id: 'projects', label: 'Ready-Made Projects', icon: Boxes, roles: ['Super Admin', 'Content Manager'] },
-                  { id: 'enquiries', label: 'Bulk Enquiries', icon: Layers, roles: ['Super Admin', 'Order Manager', 'Enquiry Manager'] },
-                  { id: 'team', label: adminRole === 'Super Admin' ? 'Team & Logins' : 'My Password', icon: Users, roles: ['Super Admin', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
+                  { id: 'overview', label: 'Overview', icon: BarChart3, roles: ['Super Admin', 'Employee', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
+                  { id: 'components', label: 'Components', icon: Cpu, roles: ['Super Admin', 'Employee', 'Inventory Manager', 'Content Manager'] },
+                  { id: 'shop-by-project', label: 'Shop by Project', icon: FolderKanban, roles: ['Super Admin', 'Employee', 'Content Manager'] },
+                  { id: 'second-hand-sale', label: 'Second-Hand & Sale', icon: Layers, roles: ['Super Admin', 'Employee', 'Inventory Manager', 'Content Manager'] },
+                  { id: 'requests', label: 'Component Requests', icon: AlertCircle, roles: ['Super Admin', 'Employee', 'Order Manager', 'Enquiry Manager'] },
+                  { id: 'inventory', label: 'Inventory Sync', icon: RefreshCw, roles: ['Super Admin', 'Employee', 'Inventory Manager'] },
+                  { id: 'projects', label: 'Ready-Made Projects', icon: Boxes, roles: ['Super Admin', 'Employee', 'Content Manager'] },
+                  { id: 'enquiries', label: 'Bulk Enquiries', icon: Layers, roles: ['Super Admin', 'Employee', 'Order Manager', 'Enquiry Manager'] },
+                  { id: 'team', label: adminRole === 'Super Admin' ? 'Team & Logins' : 'My Password', icon: Users, roles: ['Super Admin', 'Employee', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
                   { id: 'settings', label: 'Integrations & Roles', icon: Settings, roles: ['Super Admin'] },
                 ].filter((t) => t.roles.includes(adminRole)).map((tab) => {
                   const Icon = tab.icon;

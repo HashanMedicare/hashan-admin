@@ -3,11 +3,8 @@ import { KeyRound, ShieldCheck, Trash2, UserPlus, Users } from 'lucide-react';
 import { adminFetch } from '../../lib/adminAuth';
 
 const ROLES = [
-  { value: 'Inventory Manager', label: 'Employee — Inventory Manager (Products, Stock, Sale)' },
-  { value: 'Order Manager', label: 'Employee — Order & Enquiry Manager (Orders, Enquiries, Requests)' },
-  { value: 'Content Manager', label: 'Employee — Content Manager (Products, Categories, Projects, Sale)' },
-  { value: 'Enquiry Manager', label: 'Employee — Enquiry Manager (Bulk Enquiries & Requests)' },
-  { value: 'Super Admin', label: 'Owner — Super Admin (Full Access + Team Logins)' },
+  { value: 'Employee', label: 'Employee (Edit Products, Stock, Categories, Projects, Enquiries)' },
+  { value: 'Super Admin', label: 'Owner (Full Access + Team Logins)' },
 ];
 
 export default function TeamUsersPanel({ currentUser }) {
@@ -16,7 +13,7 @@ export default function TeamUsersPanel({ currentUser }) {
   const [loading, setLoading] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('Inventory Manager');
+  const [role, setRole] = useState('Employee');
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
@@ -171,12 +168,12 @@ export default function TeamUsersPanel({ currentUser }) {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700">
-                  Password (min 8 chars)
+                  Password (min 4 chars)
                 </label>
                 <input
                   type="password"
                   required
-                  minLength={8}
+                  minLength={4}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Set login password"
@@ -313,12 +310,12 @@ export default function TeamUsersPanel({ currentUser }) {
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-700">
-              New Password (min 8 chars)
+              New Password (min 4 chars)
             </label>
             <input
               type="password"
               required
-              minLength={8}
+              minLength={4}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
