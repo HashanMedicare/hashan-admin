@@ -16,11 +16,13 @@ import {
   Search,
   Settings,
   Trash2,
+  Users,
 } from 'lucide-react';
 import InventoryIntegrationPanel from '../components/admin/InventoryIntegrationPanel';
 import ProjectCategoriesPanel from '../components/admin/ProjectCategoriesPanel';
 import SecondHandAndSalePanel from '../components/admin/SecondHandAndSalePanel';
 import ComponentRequestsPanel from '../components/admin/ComponentRequestsPanel';
+import TeamUsersPanel from '../components/admin/TeamUsersPanel';
 import { mergeLiveProduct } from '../services/liveCatalog';
 import { categories, products } from '../data/products';
 import { siteInfo } from '../data/siteInfo';
@@ -562,16 +564,17 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'overview', label: 'Overview', icon: BarChart3 },
-                  { id: 'components', label: 'Components', icon: Cpu },
-                  { id: 'shop-by-project', label: 'Shop by Project', icon: FolderKanban },
-                  { id: 'second-hand-sale', label: 'Second-Hand & Sale', icon: Layers },
-                  { id: 'requests', label: 'Component Requests', icon: AlertCircle },
-                  { id: 'inventory', label: 'Inventory Sync', icon: RefreshCw },
-                  { id: 'projects', label: 'Ready-Made Projects', icon: Boxes },
-                  { id: 'enquiries', label: 'Bulk Enquiries', icon: Layers },
-                  { id: 'settings', label: 'Integrations & Roles', icon: Settings },
-                ].map((tab) => {
+                  { id: 'overview', label: 'Overview', icon: BarChart3, roles: ['Super Admin', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
+                  { id: 'components', label: 'Components', icon: Cpu, roles: ['Super Admin', 'Inventory Manager', 'Content Manager'] },
+                  { id: 'shop-by-project', label: 'Shop by Project', icon: FolderKanban, roles: ['Super Admin', 'Content Manager'] },
+                  { id: 'second-hand-sale', label: 'Second-Hand & Sale', icon: Layers, roles: ['Super Admin', 'Inventory Manager', 'Content Manager'] },
+                  { id: 'requests', label: 'Component Requests', icon: AlertCircle, roles: ['Super Admin', 'Order Manager', 'Enquiry Manager'] },
+                  { id: 'inventory', label: 'Inventory Sync', icon: RefreshCw, roles: ['Super Admin', 'Inventory Manager'] },
+                  { id: 'projects', label: 'Ready-Made Projects', icon: Boxes, roles: ['Super Admin', 'Content Manager'] },
+                  { id: 'enquiries', label: 'Bulk Enquiries', icon: Layers, roles: ['Super Admin', 'Order Manager', 'Enquiry Manager'] },
+                  { id: 'team', label: adminRole === 'Super Admin' ? 'Team & Logins' : 'My Password', icon: Users, roles: ['Super Admin', 'Inventory Manager', 'Order Manager', 'Content Manager', 'Enquiry Manager'] },
+                  { id: 'settings', label: 'Integrations & Roles', icon: Settings, roles: ['Super Admin'] },
+                ].filter((t) => t.roles.includes(adminRole)).map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
                   return (
@@ -1182,6 +1185,10 @@ export default function AdminPage() {
                   </li>
                 </ul>
               </div>
+            )}
+
+            {activeTab === 'team' && (
+              <TeamUsersPanel currentUser={adminSession?.user} />
             )}
           </div>
         )}
